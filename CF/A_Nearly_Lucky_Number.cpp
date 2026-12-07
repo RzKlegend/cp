@@ -1,4 +1,6 @@
 #include <bits/stdc++.h>
+
+//https://codeforces.com/problemset/problem/50/A
 using namespace std;
 
 using ll = long long;
