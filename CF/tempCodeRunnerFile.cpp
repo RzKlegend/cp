@@ -1,4 +1,3 @@
-//6A
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -8,17 +7,21 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    vector<int> s(4);   
-    for(int i=0;i<4;i++){
-        cin >> s[i];
+
+
+    int n;
+    cin >> n;
+    string s;
+    
+    
+    for(int i=0;i<=n;i++){
+        cin>>s;
+        if(s.length()>10){
+            cout<< s[0] << s.length() -2 << s.length - 1 << "\n"; 
+        }else{
+            cout<<"\n";
+        }
     }
-    sort(s.begin(), s.end());
-    if(s[2]==s[1]+s[0]){
-        cout<<"TRIANGLE"<<"\n";
-    }else if(s[2]<s[1]+s[0]){
-        cout<<"SEGMENT"<<"\n";
-    }else{
-        cout<<"IMPOSSIBLE"<<"\n";
-    }
+
     return 0;
 }
