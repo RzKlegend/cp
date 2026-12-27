@@ -7,20 +7,29 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
+    int t;
+    cin >> t;
 
-
-    int n;
-    cin >> n;
-    string s;
-    
-    
-    for(int i=0;i<=n;i++){
-        cin>>s;
-        if(s.length()>10){
-            cout<< s[0] << s.length() -2 << s.length - 1 << "\n"; 
-        }else{
-            cout<<"\n";
+    while (t--) {
+        int n;
+        string s;
+        cin>>n>>s;
+        int count = 0;
+        for(int i =0;i<n;i++){
+            if(s[i] == 'R'){
+                int j = i;
+                while(j<n && s[j] == 'R'){
+                    j++;
+                }
+                int len = j - i;
+                count += (len + 1)/2; //or basically ceil(len)/2; , if 2 red blocks, --> they become 1 blue block
+                i = j; 
+            }else{
+                i++;
+            }
         }
+        cout<< n - count <<"\n";
+        
     }
 
     return 0;
