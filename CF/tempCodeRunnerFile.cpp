@@ -7,29 +7,22 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
-
-    while (t--) {
-        int n;
-        string s;
-        cin>>n>>s;
-        int count = 0;
-        for(int i =0;i<n;i++){
-            if(s[i] == 'R'){
-                int j = i;
-                while(j<n && s[j] == 'R'){
-                    j++;
-                }
-                int len = j - i;
-                count += (len + 1)/2; //or basically ceil(len)/2; , if 2 red blocks, --> they become 1 blue block
-                i = j; 
-            }else{
-                i++;
-            }
+    int n; cin>>n;
+    string s; cin>>s;
+    int a = 0; int d = 0;
+    for(char c : s){
+        if(c = 'A'){
+            a++;
+        }else{
+            d++;
         }
-        cout<< n - count <<"\n";
-        
+    }
+    if(a>d){
+        cout<< "Anton\n";
+    }else if(a==d){
+        cout<<"Friendship\n";
+    }else{
+        cout<<"Danik\n";
     }
 
     return 0;
